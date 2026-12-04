@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-foreground bg-background antialiased;
+  }
+  ::selection {
+    background-color: #129a5a;
+    color: #ffffff;
+  }
+  :focus-visible {
+    outline: 2px solid #129a5a;
+    outline-offset: 2px;
+  }
+}
+
+/* Scroll-reveal — content is visible by default; the armed state is only
+   applied by JS as a progressive enhancement and skipped for reduced motion. */
+.reveal-armed {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+.reveal-armed.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-armed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
